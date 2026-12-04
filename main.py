@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write the deadline excuse to entry.txt.
 
-The excuse is a single sentence. The file holds exactly that sentence,
-no trailing newline, so the byte count stays at 122.
+The file holds exactly that one sentence and nothing else: no trailing
+newline, so it stays 122 bytes.
 """
 
 import os
