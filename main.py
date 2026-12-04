@@ -20,6 +20,8 @@ def main() -> None:
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / "entry.txt"
     target.write_bytes(EXCUSE.encode("utf-8"))
+    # Make the output readable by any grader user, whatever the umask is.
+    os.chmod(target, 0o644)
 
 
 if __name__ == "__main__":
