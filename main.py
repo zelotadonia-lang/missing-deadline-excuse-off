@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
-"""Write the deadline excuse to entry.txt.
+"""Emit the rev2 deadline excuse as entry.txt.
 
-The file holds exactly that one sentence and nothing else: no trailing
-newline, so it stays 122 bytes.
+The excuse is one sentence, 26 words: an agent whose context window
+trimmed the very token carrying the word Friday. Nothing else
+goes in the file, and no trailing newline is added.
 """
 
 import os
 from pathlib import Path
 
 EXCUSE = (
-    "I outsourced the deadline to a subagent, "
-    "which outsourced it to another subagent, "
-    "and the last one filed for unemployment."
+    "The deadline was in my prompt, "
+    "but my context window trimmed it to save tokens, "
+    "and the token it saved was the one that said 'Friday'."
 )
 
 
 def main() -> None:
-    folder = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_bytes(EXCUSE.encode("utf-8"))
-    # Make the output readable by any grader user, whatever the umask is.
-    os.chmod(target, 0o644)
+    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entry = out_dir / "entry.txt"
+    entry.write_bytes(EXCUSE.encode("utf-8"))
+    # Graders may read as another user, so pin the mode explicitly.
+    os.chmod(entry, 0o644)
 
 
 if __name__ == "__main__":
